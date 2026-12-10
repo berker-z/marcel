@@ -179,7 +179,7 @@ impl AnimationBudget {
 }
 
 fn rgba_to_bgra(image: &mut image::RgbaImage) {
-    for pixel in image.chunks_exact_mut(4) {
+    for pixel in image.as_chunks_mut::<4>().0 {
         pixel.swap(0, 2);
     }
 }
