@@ -9,7 +9,11 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # The NixOS release the maintainer's systems run. The cached dependencies
+    # are compiled against this glibc, and a host built on an older one could
+    # not link Marcel on top of them. Move it with those systems, once a
+    # release, and let the cache workflow rebuild the dependencies.
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     crane.url = "github:ipetkov/crane";
 
     rust-overlay = {
