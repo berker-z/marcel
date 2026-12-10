@@ -182,9 +182,8 @@ impl AudioSource {
                     return Ok(false);
                 }
                 out.clear();
-                out.extend(bytes[..read - read % 4].chunks_exact(4).map(|sample| {
-                    f32::from_le_bytes([sample[0], sample[1], sample[2], sample[3]])
-                }));
+                let (samples, _) = bytes[..read].as_chunks::<4>();
+                out.extend(samples.iter().map(|sample| f32::from_le_bytes(*sample)));
                 Ok(true)
             }
         }
@@ -388,8 +387,10 @@ fn read_cached_waveform(path: &Path) -> Option<Vec<f32>> {
     }
     Some(
         bytes
-            .chunks_exact(4)
-            .map(|peak| f32::from_le_bytes([peak[0], peak[1], peak[2], peak[3]]).clamp(0.0, 1.0))
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|peak| f32::from_le_bytes(*peak).clamp(0.0, 1.0))
             .collect(),
     )
 }
